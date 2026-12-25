@@ -12,6 +12,12 @@ Nodes represent operations
 from dataclasses import dataclass
 
 
+@dataclass
+class Context:
+    values: dict[str, float]
+    gradients: dict[tuple[str, str], float]
+
+
 class Op:
     """
     A generalized computation, i.e., a node in the computational graph
@@ -63,12 +69,6 @@ class MulOp(Op):
             context.gradients[(self.name, self._left)] * context.gradients.get((self._left, var), 0) +
             context.gradients[(self.name, self._right)] * context.gradients.get((self._right, var), 0)
         )
-
-
-@dataclass
-class Context:
-    values: dict[str, float]
-    gradients: dict[(str, str), float]
 
 
 class ComputationalGraph:
